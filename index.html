@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTix - Platform Tiket Konser Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="my-ticket.html" class="nav-link">My Tickets</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">VibeTix</span>
+                <br>
+                Nikmati Konser Terbaik Indonesia
+            </h1>
+            <p class="hero-subtitle">Platform tiket konser dan event musik paling premium di Indonesia</p>
+            <div class="hero-buttons">
+                <a href="event.html" class="btn btn-primary">
+                    <i class="fas fa-ticket-alt"></i> Cari Event
+                </a>
+                <a href="event.html" class="btn btn-secondary">
+                    <i class="fas fa-play"></i> Trending Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending Events -->
+    <section class="trending">
+        <div class="container">
+            <h2 class="section-title">🔥 Trending Events</h2>
+            <div class="trending-slider">
+                <div class="trending-card">
+                    <img src="assets/images/event1.jpg" alt="SoundFest">
+                    <div class="card-overlay">
+                        <h3>SoundFest Jakarta 2026</h3>
+                        <p>JIExpo Kemayoran</p>
+                        <span class="price">Rp 300.000</span>
+                    </div>
+                </div>
+                <!-- More trending cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section class="upcoming">
+        <div class="container">
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <!-- Event cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-music"></i>
+                        <span>VibeTix</span>
+                    </div>
+                    <p>Platform tiket konser dan event musik paling premium di Indonesia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VibeTix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

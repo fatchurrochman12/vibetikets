@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="background: transparent;">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <a href="login.html" class="btn btn-secondary">Login</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card fade-in-up">
+            <h1 class="auth-title">Create Account</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: rgba(255,255,255,0.8);">Bergabunglah dengan komunitas VibeTix</p>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nama Lengkap</label>
+                    <input type="text" id="registerName" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="registerEmail" placeholder="Masukkan email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Nomor HP</label>
+                    <input type="tel" id="registerPhone" placeholder="08xxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="registerPassword" placeholder="Buat password" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Konfirmasi Password</label>
+                    <input type="password" id="registerConfirmPassword" placeholder="Konfirmasi password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-user-plus"></i> Daftar Sekarang
+                </button>
+            </form>
+
+            <div style="text-align: center; margin: 2rem 0; color: rgba(255,255,255,0.6);">
+                <span>Atau daftar dengan</span>
+            </div>
+
+            <button class="google-btn">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </button>
+
+            <p style="text-align: center; margin-top: 2rem; color: rgba(255,255,255,0.7);">
+                Sudah punya akun? 
+                <a href="login.html" style="color: #8a2be2; font-weight: 600;">Masuk sekarang</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Password tidak cocok!');
+                return;
+            }
+            
+            const userData = {
+                name: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                phone: document.getElementById('registerPhone').value,
+                loggedIn: true
+            };
+            
+            localStorage.setItem('vibetixUser', JSON.stringify(userData));
+            alert('Registrasi berhasil! 🎉 Silakan login.');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

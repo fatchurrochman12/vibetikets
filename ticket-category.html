@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Tiket - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="my-ticket.html" class="nav-link">My Tickets</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="ticket-category-page">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title">Pilih Tiket</h1>
+                <a href="event-detail.html?id=1" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+            </div>
+
+            <div class="ticket-selection">
+                <div class="event-preview">
+                    <img src="assets/images/event1.jpg" alt="SoundFest Jakarta 2026">
+                    <div class="event-info">
+                        <h2>SoundFest Jakarta 2026</h2>
+                        <p>JIExpo Kemayoran, Jakarta</p>
+                        <p>15 Feb 2026 | 18:00 WIB</p>
+                    </div>
+                </div>
+
+                <div class="ticket-options">
+                    <h3>Pilih Kategori Tiket</h3>
+                    <div class="ticket-categories">
+                        <div class="ticket-card active" data-price="1500000" data-category="VIP">
+                            <i class="fas fa-crown"></i>
+                            <h3>VIP</h3>
+                            <div class="ticket-price">Rp 300.000</div>
+                            <p>Akses VIP Lounge + Meet & Greet + Parking VIP</p>
+                        </div>
+                        <div class="ticket-card" data-price="750000" data-category="Festival">
+                            <i class="fas fa-music"></i>
+                            <h3>Festival</h3>
+                            <div class="ticket-price">Rp 200.000</div>
+                            <p>Akses Area Festival + Food Court</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="selected-ticket">
+                    <h4>Tiket Terpilih:</h4>
+                    <div class="selected-info">
+                        <span id="selected-ticket">VIP - Rp 300.000</span>
+                        <span id="selected-quantity">Qty: 1</span>
+                        <span id="selected-total" class="total-price">Rp 300.000</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="checkout.html" class="btn btn-primary checkout-btn">
+                        <i class="fas fa-credit-card"></i> Checkout Sekarang
+                    </a>
+                    <a href="event-detail.html?id=1" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i> Lihat Detail
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <!-- Same footer as before -->
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Ticket selection functionality
+        document.querySelectorAll('.ticket-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.ticket-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                
+                const price = this.dataset.price;
+                const category = this.dataset.category;
+                document.getElementById('selected-ticket').textContent = `${category} - Rp ${parseInt(price).toLocaleString()}`;
+                document.getElementById('selected-total').textContent = `Rp ${parseInt(price).toLocaleString()}`;
+            });
+        });
+    </script>
+</body>
+</html>

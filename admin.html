@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix Admin</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">← Ke Website</a></li>
+                <li><a href="#" class="nav-link active">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="admin-dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+                <p>Monitor dan kelola platform VibeTix</p>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-alt" style="font-size: 3rem; color: #8a2be2; margin-bottom: 1rem;"></i>
+                    <div class="stat-number" id="total-events">25</div>
+                    <div>Total Events</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-ticket-alt" style="font-size: 3rem; color: #00d4ff; margin-bottom: 1rem;"></i>
+                    <div class="stat-number" id="total-sales">1.250</div>
+                    <div>Total Penjualan</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign" style="font-size: 3rem; color: #ff6b9d; margin-bottom: 1rem;"></i>
+                    <div class="stat-number" id="total-revenue">Rp 1.25M</div>
+                    <div>Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users" style="font-size: 3rem; color: #4ecdc4; margin-bottom: 1rem;"></i>
+                    <div class="stat-number" id="active-users">8.500</div>
+                    <div>Users Aktif</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Event Management -->
+                <div class="col">
+                    <div class="card">
+                        <h3><i class="fas fa-plus-circle"></i> Kelola Event</h3>
+                        <form id="addEventForm" style="margin-top: 2rem;">
+                            <div class="form-group">
+                                <label>Nama Event</label>
+                                <input type="text" placeholder="Contoh: SoundFest 2026">
+                            </div>
+                            <div class="form-group">
+                                <label>Lokasi</label>
+                                <input type="text" placeholder="JIExpo Kemayoran">
+                            </div>
+                            <div class="form-group">
+                                <label>Tanggal</label>
+                                <input type="date">
+                            </div>
+                            <div class="form-group">
+                                <label>Harga</label>
+                                <input type="number" placeholder="750000">
+                            </div>
+                            <button type="submit" class="btn btn-primary">Tambah Event</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Orders -->
+                <div class="col">
+                    <div class="card">
+                        <h3><i class="fas fa-list"></i> Transaksi Terbaru</h3>
+                        <div class="orders-list">
+                            <div class="order-item">
+                                <div>
+                                    <strong>SoundFest VIP</strong>
+                                    <br><small>user@example.com</small>
+                                </div>
+                                <div>Rp 1.500.000</div>
+                            </div>
+                            <!-- More orders -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Admin stats update
+        setInterval(() => {
+            document.getElementById('total-sales').textContent = Math.floor(Math.random() * 1000) + 1200;
+        }, 3000);
+    </script>
+</body>
+</html>

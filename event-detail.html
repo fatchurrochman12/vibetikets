@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Detail - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="event.html" class="nav-link active">Events</a></li>
+                <li><a href="my-ticket.html" class="nav-link">My Tickets</a></li>
+                <li><a href="login.html" class="nav-link">Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Event Detail Section -->
+    <section class="event-detail">
+        <div class="container">
+            <!-- Event Banner -->
+            <div class="event-banner" id="event-banner">
+                <div class="event-info">
+                    <h1 id="event-title">Loading...</h1>
+                    <div class="event-meta">
+                        <span id="event-location"><i class="fas fa-map-marker-alt"></i> Loading...</span>
+                        <span id="event-date"><i class="fas fa-calendar"></i> Loading...</span>
+                        <span id="event-time"><i class="fas fa-clock"></i> Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Event Description -->
+                <div class="col">
+                    <h2>📖 Tentang Event</h2>
+                    <p id="event-description">Loading...</p>
+                </div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown">
+                <h3>⏰ Countdown Event</h3>
+                <div class="countdown-grid">
+                    <div class="countdown-item">
+                        <div class="countdown-number days">00</div>
+                        <div>Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number hours">00</div>
+                        <div>Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number minutes">00</div>
+                        <div>Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number seconds">00</div>
+                        <div>Detik</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ticket Categories -->
+            <h2 style="text-align: center; margin: 4rem 0 2rem 0;">🎫 Pilih Kategori Tiket</h2>
+            <div class="ticket-categories" id="ticket-categories">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Buy Button -->
+            <div style="text-align: center; margin: 4rem 0;">
+                <a href="ticket-category.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 3rem;">
+                    <i class="fas fa-shopping-cart"></i> Beli Tiket Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-music"></i>
+                        <span>VibeTix</span>
+                    </div>
+                    <p>Platform tiket konser dan event musik paling premium di Indonesia.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 VibeTix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

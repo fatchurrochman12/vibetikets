@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Simple Navbar -->
+    <nav class="navbar" style="background: transparent;">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <a href="register.html" class="btn btn-secondary">Register</a>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card fade-in-up">
+            <h1 class="auth-title">Welcome Back</h1>
+            <p style="text-align: center; margin-bottom: 2rem; color: rgba(255,255,255,0.8);">Masuk ke akun VibeTix kamu</p>
+            
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="loginEmail" placeholder="Masukkan email kamu" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+
+            <div style="text-align: center; margin: 2rem 0; color: rgba(255,255,255,0.6);">
+                <span>Atau masuk dengan</span>
+            </div>
+
+            <button class="google-btn">
+                <i class="fab fa-google"></i>
+                Continue with Google
+            </button>
+
+            <p style="text-align: center; margin-top: 2rem; color: rgba(255,255,255,0.7);">
+                Belum punya akun? 
+                <a href="register.html" style="color: #8a2be2; font-weight: 600;">Daftar sekarang</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login
+            localStorage.setItem('vibetixUser', JSON.stringify({email, loggedIn: true}));
+            alert('Login berhasil! 🎉');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>

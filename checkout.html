@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    function completePurchase() {
+    const user = JSON.parse(localStorage.getItem('vibetixUser') || '{}');
+    if (!user.loggedIn) {
+        alert('Silakan login terlebih dahulu!');
+        window.location.href = 'login.html';
+        return;
+    }
+
+    const ticketData = {
+        event: 'SoundFest Jakarta 2026',
+        category: document.getElementById('selected-ticket')?.textContent || 'VIP',
+        price: 'Rp 1.500.000',
+        total: 'Rp 1.525.000',
+        date: new Date().toLocaleDateString('id-ID'),
+        user: user.name || user.email || 'User',
+        timestamp: Date.now()
+    };
+
+    // Simpan tiket
+    saveTicketToLocalStorage(ticketData);
+    
+    alert('✅ Pembayaran berhasil!\nTiket sudah tersimpan di My Tickets 🎫');
+    window.location.href = 'my-ticket.html';
+}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="my-ticket.html" class="nav-link">My Tickets</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="checkout">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-credit-card"></i> Checkout</h1>
+                <a href="ticket-category.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+            </div>
+
+            <div class="checkout-summary">
+                <h3>📋 Ringkasan Pembelian</h3>
+                <div class="checkout-item">
+                    <div>
+                        <strong>SoundFest Jakarta 2026</strong>
+                        <br>
+                        <small>JIExpo Kemayoran, Jakarta</small>
+                    </div>
+                    <div>
+                        <strong id="selected-ticket">VIP</strong>
+                        <br>
+                        <small>Qty: 1</small>
+                    </div>
+                </div>
+                <div class="checkout-item">
+                    <span>Harga Tiket</span>
+                    <span>Rp 300.000</span>
+                </div>
+                <div class="checkout-item">
+                    <span>Biaya Admin</span>
+                    <span>Rp 25.000</span>
+                </div>
+                <hr>
+                <div class="checkout-item">
+                    <span style="font-size: 1.2rem;">Total Pembayaran</span>
+                    <span class="total-price" style="font-size: 1.5rem;">Rp 325.000</span>
+                </div>
+            </div>
+
+            <h3 style="margin: 3rem 0 2rem 0;">💳 Pilih Metode Pembayaran</h3>
+            <div class="payment-methods">
+                <div class="payment-btn active" data-method="qris">
+                    <i class="fas fa-qrcode"></i>
+                    <div>
+                        <strong>QRIS</strong>
+                        <small>Scan & Bayar</small>
+                    </div>
+                </div>
+                <div class="payment-btn" data-method="gopay">
+                    <i class="fab fa-get-pocket"></i>
+                    <div>
+                        <strong>GoPay</strong>
+                        <small>Transfer Instan</small>
+                    </div>
+                </div>
+                <div class="payment-btn" data-method="dana">
+                    <i class="fas fa-wallet"></i>
+                    <div>
+                        <strong>DANA</strong>
+                        <small>Transfer Instan</small>
+                    </div>
+                </div>
+                <div class="payment-btn" data-method="bca">
+                    <i class="fas fa-university"></i>
+                    <div>
+                        <strong>Virtual Account</strong>
+                        <small>BCA, BNI, BRI, Mandiri</small>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 3rem 0;">
+                <button class="btn btn-primary" style="font-size: 1.2rem; padding: 1.2rem 4rem;" onclick="completePurchase()">
+                    <i class="fas fa-check"></i> Bayar Sekarang Rp 325.000
+                </button>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.05); padding: 2rem; border-radius: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.1);">
+                <i class="fas fa-shield-alt" style="color: #00d4ff; font-size: 2rem; margin-bottom: 1rem; display: block;"></i>
+                <h4>100% Aman</h4>
+                <p>Pembayaran dijamin aman dengan enkripsi SSL dan verifikasi 3D Secure</p>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer class="footer"><!-- Same footer --></footer>
+
+    <script src="script.js"></script>
+    <script>
+        function completePurchase() {
+            const user = JSON.parse(localStorage.getItem('vibetixUser') || '{}');
+            if (!user.loggedIn) {
+                alert('Silakan login terlebih dahulu!');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const ticketData = {
+                event: 'SoundFest Jakarta 2026',
+                category: 'VIP',
+                price: 'Rp 200.000',
+                total: 'Rp 300.000',
+                date: new Date().toLocaleDateString('id-ID'),
+                user: user.name || 'User',
+                timestamp: Date.now()
+            };
+
+            saveTicketToLocalStorage(ticketData);
+            alert('✅ Pembayaran berhasil! Cek tiket kamu di My Tickets.');
+            window.location.href = 'my-ticket.html';
+        }
+    </script>
+</body>
+</html>

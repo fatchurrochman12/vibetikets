@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tickets - VibeTix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-music"></i>
+                <span>VibeTix</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="event.html" class="nav-link">Events</a></li>
+                <li><a href="my-ticket.html" class="nav-link active">My Tickets</a></li>
+                <li><a href="login.html" class="nav-link">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="my-ticket">
+        <div class="container">
+            <div class="page-header">
+                <h1><i class="fas fa-ticket-alt"></i> My Tickets</h1>
+                <p>Tiket digital kamu ada di sini</p>
+            </div>
+
+            <div class="ticket-container" id="ticketContainer">
+                <!-- Tickets populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer"><!-- Same footer --></footer>
+
+    <script src="script.js"></script>
+<script>
+// Render tickets saat halaman dimuat
+document.addEventListener('DOMContentLoaded', function() {
+    renderMyTickets();
+    
+    // Check login status
+    const user = JSON.parse(localStorage.getItem('vibetixUser') || '{}');
+    if (!user.loggedIn) {
+        document.querySelector('.page-header').innerHTML += `
+            <div style="color: #ff6b9d; background: rgba(255,107,157,0.1); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                <i class="fas fa-exclamation-triangle"></i> Silakan <a href="login.html">login</a> untuk melihat tiket
+            </div>
+        `;
+    }
+});
+</script>
+</body>
+</html>
